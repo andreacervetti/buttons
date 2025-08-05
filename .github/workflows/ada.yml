@@ -26,6 +26,14 @@ jobs:
         sudo apt-get update &&
         sudo apt-get install gnat gprbuild make libgtkada-dev
 
+    - name: Checkout
+      uses: actions/checkout@v2
+    - name: alire-project/setup-alire
+      uses: alire-project/setup-alire@v2
+    - name: Update apt
+      if: runner.os == 'Linux'
+      run: sudo apt-get update
+    - name: Update
+      run: alr index --update-all
     - name: Build
-      run: |
-        gprbuild
+      run: alr --non-interactive build
